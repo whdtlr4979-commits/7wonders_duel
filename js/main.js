@@ -225,7 +225,7 @@ function renderHome() {
   app._game = false;
   setHTML(app, `<div class="home">
     <img class="hero" src="assets/art/wonder_colossus.webp" alt="">
-    <div class="intro"><h1>고대의 맞수</h1><p>두 도시, 세 시대, 일곱 개의 불가사의.<br>친구에게 링크를 보내면 바로 대결이 시작됩니다.</p></div>
+    <div class="intro"><h1>7대 불가사의 : 대결</h1><p>두 도시, 세 시대, 일곱 개의 불가사의.<br>친구에게 링크를 보내면 바로 대결이 시작됩니다.</p></div>
     <form class="menu" autocomplete="off">
       <label>이름<input id="name" maxlength="12" placeholder="상대에게 보일 이름" value="${V.esc(store.get('name') || '')}"></label>
       ${invite.length === 8 ? `<p class="invited">초대받은 방 <b>${invite}</b></p><button class="btn main" data-ui="join" data-code="${invite}">대결 참가하기</button><button class="link" data-ui="noinvite" type="button">다른 방식으로 시작</button>` : `
@@ -256,7 +256,7 @@ function buildGame() {
   preload();
   app._html = null;
   app.innerHTML = `<div class="game">
-    <nav><strong>고대의 맞수</strong><p id="turn" aria-live="polite"></p><span id="net"></span>
+    <nav><strong>7대 불가사의 : 대결</strong><p id="turn" aria-live="polite"></p><span id="net"></span>
       <button data-ui="pile">버린 카드 <b id="pile"></b></button><button data-ui="log">기록</button><button data-ui="help">방법</button><button data-ui="quit">나가기</button></nav>
     <div id="left"></div><div id="right"></div>
     <div class="mid"><div class="track"><div id="board"></div><img id="pawn" src="assets/tokens/pieces/pawn_conflict.svg" alt="충돌 말"></div>
@@ -284,7 +284,7 @@ function renderGame() {
   const act_ = canAct();
   $('#turn').textContent = status();
   $('#turn').classList.toggle('me', act_);
-  document.title = act_ && S.mode === 'online' ? '● 내 차례 — 고대의 맞수' : '고대의 맞수 — 2인 문명 대결';
+  document.title = act_ && S.mode === 'online' ? '● 내 차례 — 7대 불가사의 : 대결' : '7대 불가사의 : 대결';
   $('#pile').textContent = g.discard.length;
   setHTML($('#net'), S.mode === 'online' ? `<i class="${S.status.link && S.status.peer ? 'on' : ''}"></i>${!S.status.link ? '재연결 중' : S.status.peer ? S.code : '상대 기다리는 중'}` : '');
   setHTML($('#left'), V.panel(g, me, { left: true, you: S.mode !== 'local' }));
@@ -422,7 +422,7 @@ const UI = {
   share: async () => {
     const url = inviteLink(S.code);
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { return await navigator.share({ title: '고대의 맞수', text: '문명 대결 한 판 어때요?', url }); } catch (e) { if (e.name === 'AbortError') return; }
+      try { return await navigator.share({ title: '7대 불가사의 : 대결', text: '문명 대결 한 판 어때요?', url }); } catch (e) { if (e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(url); toast('초대 링크를 복사했습니다'); } catch { prompt('이 링크를 상대에게 보내세요', url); }
   },
