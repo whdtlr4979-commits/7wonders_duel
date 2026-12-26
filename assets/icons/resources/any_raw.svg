@@ -1,0 +1,21 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+        <linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7A4E2D"/>
+          <stop offset="100%" stop-color="#261408"/>
+        </linearGradient>
+        <linearGradient id="mrim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#E6C27A" stop-opacity="0.9"/>
+        </linearGradient></defs>
+  
+            <circle cx="128" cy="128" r="108" fill="url(#mbg)" stroke="url(#mrim)" stroke-width="7"/>
+            <circle cx="128" cy="128" r="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+        <circle cx="88" cy="148" r="32" fill="#8C582B" stroke="#241104" stroke-width="4.5"/>
+        <circle cx="88" cy="148" r="14" fill="#E3B778"/>
+        <circle cx="168" cy="148" r="32" fill="#C85A32" stroke="#421406" stroke-width="4.5"/>
+        <rect x="152" y="138" width="32" height="20" rx="3" fill="#F2946D"/>
+        <circle cx="128" cy="88" r="32" fill="#8E969E" stroke="#262B30" stroke-width="4.5"/>
+        <polygon points="128,68 148,84 128,104 108,84" fill="#DCE2E8"/>
+        <path d="M131 116Q131.2 115.7 131.5 115.7Q132.1 115.8 132.7 115.8Q133.3 115.9 133.9 116Q134.5 116 134.7 116.2Q134.9 116.4 134.9 116.8Q134.8 117.2 134.4 118.2L125.6 141.6L125.1 143.4Q125 143.8 124.7 143.8Q124 143.7 123.4 143.7Q122.8 143.6 122.1 143.5Q121.5 143.4 121.3 143.3Q121.1 143.2 121.1 142.7Q121.2 142.3 121.6 141.3L130.4 117.9Z" fill="#FFF8DC"/>
+</svg>

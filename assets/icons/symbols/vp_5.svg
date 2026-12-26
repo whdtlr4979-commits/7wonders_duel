@@ -1,0 +1,24 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vpbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient></defs>
+  
+    <circle cx="128" cy="128" r="78" fill="url(#vpbg)" stroke="#E5C878" stroke-width="6"/>
+    <ellipse cx="169.3" cy="54.3" rx="20" ry="10" transform="rotate(83.0 169.3 54.3)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="134.1" cy="44.2" rx="20" ry="10" transform="rotate(59.0 134.1 44.2)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="97.9" cy="49.3" rx="20" ry="10" transform="rotate(35.0 97.9 49.3)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="66.9" cy="68.7" rx="20" ry="10" transform="rotate(11.0 66.9 68.7)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="46.4" cy="99.0" rx="20" ry="10" transform="rotate(-13.0 46.4 99.0)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="40.1" cy="135.1" rx="20" ry="10" transform="rotate(-37.0 40.1 135.1)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="48.9" cy="170.6" rx="20" ry="10" transform="rotate(-61.0 48.9 170.6)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="86.7" cy="54.3" rx="20" ry="10" transform="rotate(-83.0 86.7 54.3)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="121.9" cy="44.2" rx="20" ry="10" transform="rotate(-59.0 121.9 44.2)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="158.1" cy="49.3" rx="20" ry="10" transform="rotate(-35.0 158.1 49.3)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="189.1" cy="68.7" rx="20" ry="10" transform="rotate(-11.0 189.1 68.7)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="209.6" cy="99.0" rx="20" ry="10" transform="rotate(13.0 209.6 99.0)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="215.9" cy="135.1" rx="20" ry="10" transform="rotate(37.0 215.9 135.1)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+<ellipse cx="207.1" cy="170.6" rx="20" ry="10" transform="rotate(61.0 207.1 170.6)" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+    <path d="M 102,216 Q 128,200 154,216" fill="none" stroke="#E5C878" stroke-width="7" stroke-linecap="round"/><path d="M125.7 165.5Q117.9 165.5 111.7 163.5Q105.5 161.5 101.9 157.4Q98.4 153.3 98.4 147.5Q98.4 144.3 100.3 142.3Q102.2 140.2 105.7 140.2Q108.8 140.2 110.5 141.4Q112.2 142.7 113.1 144.5Q114 146.4 114.7 148.5Q115.4 150.7 116.5 152.6Q117.6 154.4 119.5 155.7Q121.5 157 125.1 157Q130.5 157 133.6 153.3Q136.6 149.6 136.6 143Q136.6 138 134.1 134.1Q131.5 130.1 125.6 127.7Q119.8 125.3 109.2 125.3H106.6Q105.3 125.3 104 125.4Q103.6 125.4 103.4 125.1Q103 124.8 103.1 124.3L109.6 84.7Q109.9 83.6 111 83.6L141.9 83L154.6 80Q155.7 79.7 155.9 79.9Q156.2 80.1 156.2 81.2Q156.3 83.5 155.6 86.6Q154.8 89.8 153.8 92.8Q152.8 95.9 151.3 98.3Q150.8 99.3 149.7 99.3H117.8L114.8 114.5Q115.5 114.4 116.2 114.4Q119.3 114.4 122 114.4Q139 114.4 148 120.9Q156.9 127.5 156.9 139.8Q156.9 151.8 148.6 158.7Q140.3 165.5 125.7 165.5Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+</svg>

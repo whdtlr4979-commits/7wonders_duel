@@ -1,0 +1,14 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs>
+        <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#10B981"/>
+          <stop offset="100%" stop-color="#064E3B"/>
+        </linearGradient>
+        <linearGradient id="prim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FEF08A"/>
+          <stop offset="100%" stop-color="#CA8A04"/>
+        </linearGradient></defs>
+        <circle cx="128" cy="128" r="110" fill="url(#pbg)" stroke="url(#prim)" stroke-width="9"/>
+        <circle cx="128" cy="128" r="97" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="128" cy="128" r="68" fill="#1D4ED8" stroke="#FDE047" stroke-width="8"/>
+        <circle cx="128" cy="128" r="56" fill="none" stroke="#86EFAC" stroke-width="5" stroke-dasharray="10,7"/>
+        <path d="M128.7 157.2Q128.4 158.2 127.5 158.3Q123.7 159.1 119 159Q114.3 159 110.3 158Q108.8 157.5 108.2 157Q107.7 156.5 108.2 155.4Q108.7 154.3 110.2 151.9L144.1 99.8L116.9 100.8Q115 100.9 113.9 101.5Q112.8 102.1 112 103.4L107.1 111.3Q106.7 112.1 105.8 112L103.6 111.9Q103 111.8 102.8 111.4Q102.6 111.2 102.7 110.9L105.2 87.9Q105.4 86.4 105.8 86.1Q106.2 85.8 107.7 86L115.9 87.2H155.4Q156.4 87.2 156.5 88.1L156.8 89.6Q156.9 90.4 156.6 91.3L135.1 138.4Z" fill="#FFFFFF"/></svg>

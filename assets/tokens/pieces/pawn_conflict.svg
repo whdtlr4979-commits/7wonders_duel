@@ -1,0 +1,19 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs>
+    <linearGradient id="cp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <linearGradient id="cg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient></defs>
+    <!-- Sculpted Conflict Pawn Shield & Pedestal -->
+    <ellipse cx="128" cy="222" rx="76" ry="18" fill="#000000" fill-opacity="0.32"/>
+    <path d="M 74,214 L 182,214 L 166,184 L 90,184 Z" fill="url(#cg2)" stroke="#3B1D06" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 128,22 L 204,54 L 204,116 C 204,162 168,188 128,202 C 88,188 52,162 52,116 L 52,54 Z"
+          fill="url(#cp)" stroke="url(#cg2)" stroke-width="10" stroke-linejoin="round"/>
+    <g transform="translate(128,112)" stroke="#FEF08A" stroke-width="10" stroke-linecap="round">
+      <line x1="-36" y1="-36" x2="36" y2="36"/>
+      <line x1="36" y1="-36" x2="-36" y2="36"/>
+    </g>
+    <circle cx="128" cy="112" r="14" fill="url(#cg2)" stroke="#450A0A" stroke-width="4"/></svg>

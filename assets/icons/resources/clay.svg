@@ -1,0 +1,29 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+        <linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#C85A32"/>
+          <stop offset="100%" stop-color="#5E1F0C"/>
+        </linearGradient>
+        <linearGradient id="mrim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#E3A66B" stop-opacity="0.9"/>
+        </linearGradient></defs>
+  
+            <circle cx="128" cy="128" r="108" fill="url(#mbg)" stroke="url(#mrim)" stroke-width="7"/>
+            <circle cx="128" cy="128" r="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+        <g transform="translate(128,132)">
+          <!-- Bottom two bricks -->
+          <polygon points="-66,18 -10,40 4,18 -52,-4" fill="#D96B43" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="-66,18 -10,40 -10,60 -66,38" fill="#A63F1E" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="-10,40 4,18 4,38 -10,60" fill="#7D2B12" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <polygon points="-4,18 52,40 66,18 10,-4" fill="#E37B54" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="-4,18 52,40 52,60 -4,38" fill="#B84B28" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="52,40 66,18 66,38 52,60" fill="#822F15" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <!-- Top centered brick -->
+          <polygon points="-36,-22 24,2 44,-22 -16,-46" fill="#F2946D" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="-36,-22 24,2 24,24 -36,0" fill="#C95632" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+          <polygon points="24,2 44,-22 44,0 24,24" fill="#8C3318" stroke="#421406" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+</svg>

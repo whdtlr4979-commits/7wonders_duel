@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+        <linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#16A34A"/>
+          <stop offset="100%" stop-color="#052E16"/>
+        </linearGradient>
+        <linearGradient id="mrim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0.9"/>
+        </linearGradient></defs>
+  
+            <circle cx="128" cy="128" r="108" fill="url(#mbg)" stroke="url(#mrim)" stroke-width="7"/>
+            <circle cx="128" cy="128" r="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+        <line x1="128" y1="128" x2="192.0" y2="128.0" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="173.3" y2="173.3" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="128.0" y2="192.0" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="82.7" y2="173.3" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="64.0" y2="128.0" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="82.7" y2="82.7" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="128.0" y2="64.0" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="128" x2="173.3" y2="82.7" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="128" cy="128" r="64" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+        <circle cx="128" cy="128" r="20" fill="#DCFCE7" stroke="#072615" stroke-width="5"/>
+</svg>

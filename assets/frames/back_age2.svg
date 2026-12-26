@@ -1,0 +1,30 @@
+<svg width="600" height="920" viewBox="0 0 600 920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clipM"><rect x="0" y="0" width="600" height="920" rx="36" ry="36"/></clipPath>
+    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="goldM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="50%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#9A7228"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clipM)">
+    <rect x="0" y="0" width="600" height="920" fill="url(#bgM)"/>
+    <!-- Subtle geometric concentric rings -->
+    <circle cx="300" cy="460" r="240" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+    <circle cx="300" cy="460" r="190" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+    <line x1="300" y1="60" x2="300" y2="860" stroke="url(#goldM)" stroke-opacity="0.22" stroke-width="2"/>
+    <line x1="60" y1="460" x2="540" y2="460" stroke="url(#goldM)" stroke-opacity="0.22" stroke-width="2"/>
+    <!-- Art-Deco geometric frame -->
+    <rect x="22" y="22" width="556" height="876" rx="22" fill="none" stroke="url(#goldM)" stroke-width="3.5" stroke-opacity="0.85"/>
+    <rect x="38" y="38" width="524" height="844" rx="16" fill="none" stroke="url(#goldM)" stroke-width="1.5" stroke-opacity="0.45"/>
+    <!-- Central hexagon/circle crest -->
+    <polygon points="300,296 442,378 442,542 300,624 158,542 158,378" fill="#0F172A" fill-opacity="0.85" stroke="url(#goldM)" stroke-width="5"/>
+    <polygon points="300,316 424,388 424,532 300,604 176,532 176,388" fill="none" stroke="url(#goldM)" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M245.4 505Q244 505 244 503.7V500.4Q244 499.2 245.4 498.7L253.8 496Q256.2 495.1 256.8 494.2Q257.4 493.3 257.4 491.3V419.5Q257.4 417.5 256.8 416.6Q256.2 415.6 253.8 414.8L245.4 412.1Q244 411.7 244 410.4V407.1Q244 405.7 245.4 405.7H295.4Q296.7 405.7 296.7 407.1V410.4Q296.7 411.5 295.5 412.1L286.4 415Q284.6 415.6 283.8 416.4Q283.1 417.2 283.1 419.9V490.9Q283.1 493.5 283.8 494.3Q284.6 495.1 286.4 495.8L295.5 498.7Q296.7 499.2 296.7 500.4V503.7Q296.7 505 295.4 505ZM304.5 505Q303.2 505 303.2 503.7V500.4Q303.2 499.2 304.5 498.7L312.9 496Q315.3 495.1 315.9 494.2Q316.5 493.3 316.5 491.3V419.5Q316.5 417.5 315.9 416.6Q315.3 415.6 312.9 414.8L304.5 412.1Q303.2 411.7 303.2 410.4V407.1Q303.2 405.7 304.5 405.7H354.5Q355.8 405.7 355.8 407.1V410.4Q355.8 411.5 354.6 412.1L345.5 415Q343.7 415.6 343 416.4Q342.2 417.2 342.2 419.9V490.9Q342.2 493.5 343 494.3Q343.7 495.1 345.5 495.8L354.6 498.7Q355.8 499.2 355.8 500.4V503.7Q355.8 505 354.5 505Z" fill="url(#goldM)"/>
+    <rect x="5" y="5" width="590" height="910" rx="32" fill="none" stroke="#0F172A" stroke-width="10"/>
+  </g>
+</svg>
