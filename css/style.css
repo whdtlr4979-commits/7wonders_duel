@@ -60,6 +60,7 @@ b, strong { font-weight: 800; }
 .card .fx img { height: 86%; aspect-ratio: 1; }
 .fx i { font-style: normal; font-weight: 800; font-size: 8cqw; color: #fff; }
 .card .to { position: absolute; top: 4.6%; right: 5%; width: 16%; }
+.card .to img { width: 100%; }
 .card .cost { position: absolute; top: 21.8%; left: 4%; display: flex; gap: 1cqw; padding: 1cqw; border-radius: 9cqw; background: #0b1620b0; }
 .card .cost img { width: 16cqw; }
 .card .cost .chain { margin-right: 1.5cqw; }
