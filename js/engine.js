@@ -35,8 +35,7 @@ export function shuffle(list, rng) {
 
 /* ───────── 준비 ───────── */
 
-export function newGame({ names = ['플레이어 1', '플레이어 2'], first, rng = secureRandom } = {}) {
-  const start = first ?? (rng() < 0.5 ? 0 : 1);
+export function newGame({ names = ['플레이어 1', '플레이어 2'], first, rps = false, rng = secureRandom } = {}) {
   const tokens = shuffle(PROGRESS.map((p) => p.id), rng);
   const decks = {};
   for (const age of [1, 2, 3]) {
@@ -45,10 +44,11 @@ export function newGame({ names = ['플레이어 1', '플레이어 2'], first, r
     decks[age] = shuffle([...pool, ...guilds], rng);
   }
   const s = {
-    phase: 'draft', // draft → play → over
+    phase: 'rps', // rps → draft → play → over
     age: 0,
-    turn: start,
-    first: start,
+    turn: null,
+    first: null,
+    rps: { picks: [null, null], rounds: [] }, // 선 정하기 가위바위보
     wonderPool: shuffle(WONDERS.map((w) => w.id), rng).slice(0, 8),
     draft: { offer: [], step: 0 },
     decks,
@@ -67,9 +67,35 @@ export function newGame({ names = ['플레이어 1', '플레이어 2'], first, r
     seq: 0,
     last: null,
   };
+  if (!rps) beginDraft(s, first ?? (rng() < 0.5 ? 0 : 1));
+  return s;
+}
+
+function beginDraft(s, start) {
+  s.phase = 'draft';
+  s.turn = s.first = start;
   s.draft.offer = s.wonderPool.slice(0, 4);
   note(s, start, '선 플레이어로 결정되었습니다');
-  return s;
+}
+
+export const HANDS = ['scissors', 'rock', 'paper'];
+export const HAND_KO = { scissors: '가위', rock: '바위', paper: '보' };
+
+/** 가위바위보. 차례 없이 각자 한 번씩 내고, 둘 다 내면 공개한다. 받아들였으면 true. */
+export function throwHand(s, p, hand, round = s.rps?.rounds.length) {
+  if (s.phase !== 'rps' || s.rps.picks[p] || !HANDS.includes(hand) || round !== s.rps.rounds.length) return false;
+  s.seq++;
+  s.rps.picks[p] = hand;
+  if (s.rps.picks.every(Boolean)) {
+    const hands = s.rps.picks;
+    const d = (HANDS.indexOf(hands[0]) - HANDS.indexOf(hands[1]) + 3) % 3;
+    const winner = d === 0 ? null : d === 1 ? 0 : 1;
+    s.rps.rounds.push({ hands, winner });
+    s.rps.picks = [null, null];
+    note(s, null, `가위바위보: ${s.players.map((x, i) => `${x.name} ${HAND_KO[hands[i]]}`).join(', ')}${winner === null ? ' (비김)' : ''}`);
+    if (winner !== null) beginDraft(s, winner);
+  }
+  return true;
 }
 
 function note(s, p, t) {
@@ -186,10 +212,10 @@ export function scienceSymbols(s, p) {
 export const military = (s, p) => (p === 0 ? s.pawn : -s.pawn);
 
 /** 지금 결정을 내려야 하는 플레이어 */
-export const actor = (s) => (s.phase === 'over' ? null : s.pending.length ? s.pending[0].p : s.turn);
+export const actor = (s) => (s.phase === 'over' || s.phase === 'rps' ? null : s.pending.length ? s.pending[0].p : s.turn);
 
 export function legalActions(s) {
-  if (s.phase === 'over') return [];
+  if (s.phase === 'over' || s.phase === 'rps') return [];
   if (s.phase === 'draft') return s.draft.offer.map((id) => ({ type: 'draft', id }));
   const q = s.pending[0];
   if (q) return q.options.map((id) => ({ type: 'choose', id }));
@@ -468,6 +494,10 @@ export function publicView(s) {
   const v = clone(s);
   v.decks = {};
   v.boxed = [];
+  if (v.phase === 'rps') {
+    v.wonderPool = [];
+    if (v.rps.picks[0]) v.rps.picks[0] = 'hidden'; // 방장이 냈다는 사실만 알린다
+  }
   if (v.phase === 'draft' && v.draft.step < 4) v.wonderPool = v.wonderPool.slice(0, 4);
   for (const c of v.layout) if (!c.up) c.id = null;
   return v;

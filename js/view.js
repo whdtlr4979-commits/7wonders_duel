@@ -1,5 +1,5 @@
 // 상태 → HTML 문자열
-import { CARD, WONDER, TOKEN, RESOURCES, RES_KO, other, isOpen, production, tradePrice, cardCost, wonderCost, discardValue, scienceSymbols, military, actor, score, countColor } from './engine.js';
+import { CARD, WONDER, TOKEN, RESOURCES, RES_KO, other, isOpen, production, tradePrice, cardCost, wonderCost, discardValue, scienceSymbols, military, actor, score, countColor, HANDS, HAND_KO } from './engine.js';
 
 const A = 'assets/';
 const img = (path, alt = '', cls = '') => `<img src="${A}${path}.svg" alt="${alt}"${cls ? ` class="${cls}"` : ''} draggable="false">`;
@@ -75,7 +75,8 @@ export function panel(s, p, { left, you, away }) {
   const science = scienceSymbols(s, p);
   const slots = me.wonders.map((w) => `<button class="wslot ${w.built ? 'built' : ''}" data-peek="${w.id}" aria-label="${WONDER[w.id].name}${w.built ? ' (완성)' : ''}">
       ${w.built ? `<span class="under">${cardBack(w.with)}</span>` : ''}${wonderFace(w.id)}</button>`).join('');
-  const empty = s.phase === 'draft' ? rep(4 - me.wonders.length, () => `<div class="wslot"><div class="wonder">${img('wonders/back_wonder', '', 'frame')}</div></div>`) : '';
+  const early = s.phase === 'draft' || s.phase === 'rps';
+  const empty = early ? rep(4 - me.wonders.length, () => `<div class="wslot"><div class="wonder">${img('wonders/back_wonder', '', 'frame')}</div></div>`) : '';
   const cols = COLORS.map((c) => {
     const ids = me.cards.filter((id) => CARD[id].color === c);
     return ids.length ? `<div class="col" style="--n:${ids.length}" title="${COLOR_KO[c]} ${ids.length}장">${ids.map((id, i) => `<button class="cc" style="--i:${i}" data-peek="${id}" aria-label="${CARD[id].name}">${cardFace(id)}</button>`).join('')}</div>` : '';
@@ -90,7 +91,7 @@ export function panel(s, p, { left, you, away }) {
       ${Object.keys(science).length ? `<small>과학 ${Object.keys(science).length}/6</small>` : ''}
       <span class="toks">${me.tokens.map((t) => `<button data-peek="${t}" aria-label="${TOKEN[t].name}">${tokenFace(t)}</button>`).join('')}</span></div>` : ''}
     <div class="wonders">${slots}${empty}</div>
-    <div class="city">${cols || (s.phase === 'draft' ? '' : '<p class="none">아직 건설한 건물이 없습니다</p>')}</div>
+    <div class="city">${cols || (early ? '' : '<p class="none">아직 건설한 건물이 없습니다</p>')}</div>
   </section>`;
 }
 
@@ -193,6 +194,22 @@ export function draftView(s, canPick) {
     <div class="offer">${s.draft.offer.map((id) => `<button data-do='${JSON.stringify({ type: 'draft', id })}' ${canPick ? '' : 'disabled'}>${wonderFace(id)}<small>${WONDER[id].summaryKo}</small></button>`).join('')}</div></div>`;
 }
 
+const HAND_ICON = { scissors: '✌️', rock: '✊', paper: '🖐️' };
+
+/** p: 지금 내야 하는 사람(없으면 null), sent: 이미 냈는지, foeReady: 상대가 냈는지 */
+export function rpsView(s, { p, sent, foeReady, secret }) {
+  const again = s.rps.rounds.length > 0;
+  const text = sent ? '상대가 낼 때까지 기다리는 중입니다' : secret ? `${esc(s.players[p].name)} 님, 상대가 보지 않게 고르세요` : foeReady ? '상대는 이미 냈습니다' : '이긴 사람이 선이 됩니다';
+  return `<div class="rps"><h3>${again ? '비겼습니다! 다시 한 번' : '가위바위보로 선 정하기'}</h3><p>${text}</p>
+    <div class="hands">${HANDS.map((h) => `<button data-hand="${h}" class="${sent === h ? 'mine' : ''}" ${sent ? 'disabled' : ''}><span>${HAND_ICON[h]}</span><b>${HAND_KO[h]}</b></button>`).join('')}</div></div>`;
+}
+
+export function rpsResult(s, round, me) {
+  const { hands, winner } = s.rps.rounds[round];
+  return `<div class="rps"><h3>${winner === null ? '비겼습니다' : `${esc(s.players[winner].name)} 선!`}</h3>
+    <div class="versus">${[me, other(me)].map((p) => `<div class="${winner === p ? 'win' : ''}"><span>${HAND_ICON[hands[p]]}</span><b>${HAND_KO[hands[p]]}</b><small>${esc(s.players[p].name)}</small></div>`).join('')}</div></div>`;
+}
+
 export function overSheet(s, me, { again, waiting }) {
   const how = {
     military: '충돌 말이 상대 수도에 도달했습니다',
@@ -229,6 +246,8 @@ export function logSheet(s) {
 export const HELP = `<div class="sheet help"><h3>게임 방법</h3>
   <p>세 시대 동안 카드를 번갈아 가져와 도시를 키웁니다. 아래 셋 중 하나를 먼저 이루면 이깁니다.</p>
   <ul><li><b>군사 승리</b> 방패로 충돌 말을 상대 수도까지 밀면 즉시 승리</li><li><b>과학 승리</b> 서로 다른 과학 기호 6개를 모으면 즉시 승리</li><li><b>점수 승리</b> 3시대가 끝났을 때 승점이 높으면 승리 (동점이면 시민 건물 점수 비교)</li></ul>
+  <h4>선 정하기</h4>
+  <p>가위바위보에서 이긴 사람이 불가사의를 먼저 고르고 1시대도 먼저 시작합니다.</p>
   <h4>내 차례에 할 일</h4>
   <p>다른 카드에 덮이지 않은 카드 하나를 골라 셋 중 하나를 합니다.</p>
   <ul><li><b>건설</b> 비용을 내고 내 도시에 둡니다.</li><li><b>버리기</b> 2코인에 내 노란 카드 수만큼 더 받습니다.</li><li><b>불가사의</b> 카드 대신 불가사의 비용을 내고 완성합니다. 두 사람이 합쳐 7개까지만 지을 수 있습니다.</li></ul>

@@ -157,6 +157,18 @@ button.wslot:not(.built) .wonder { filter: saturate(.35) brightness(.72); }
 .offer button:hover:not(:disabled) .wonder { box-shadow: 0 0 0 3px var(--gold); }
 .offer small { display: block; margin-top: 5px; color: var(--dim); }
 
+.rps { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px 0; }
+.rps h3 { font-size: clamp(24px, 3vw, 34px); }
+.rps > p { color: var(--dim); }
+.hands, .versus { display: flex; justify-content: center; gap: clamp(10px, 2vw, 22px); margin-top: 18px; }
+.hands button, .versus > div { width: clamp(100px, 13vw, 160px); padding: 18px 8px 14px; border-radius: 16px; background: var(--mid); display: grid; justify-items: center; gap: 6px; transition: transform .15s, background .15s; }
+.hands span, .versus span { font: clamp(48px, 6vw, 76px)/1.15 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.hands b, .versus b { font-size: 20px; }
+.hands button:hover:not(:disabled) { transform: translateY(-5px); background: #286875; }
+.hands button:disabled { opacity: .4; } .hands button.mine { opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
+.versus > div { animation: rise .3s ease-out; } .versus .win { background: var(--terra); color: #1d0c04; }
+.versus small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* ── 대화 상자 ── */
 #modal { position: fixed; inset: 0; z-index: 50; display: none; background: #061a20c9; padding: 16px; overflow: auto; }
 #modal.on { display: grid; place-items: center; }

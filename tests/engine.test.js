@@ -263,3 +263,33 @@ test('컴퓨터는 무작위 상대를 압도한다', () => {
   }
   assert.ok(won >= 18, `${won}/20`);
 });
+
+test('가위바위보: 승패 9가지, 비기면 다시, 이긴 쪽이 선', () => {
+  const beats = { rock: 'scissors', scissors: 'paper', paper: 'rock' };
+  for (const a of E.HANDS) for (const b of E.HANDS) {
+    const s = E.newGame({ rps: true, rng: rngOf(1) });
+    assert.equal(E.actor(s), null);
+    assert.equal(E.throwHand(s, 1, b), true);
+    assert.equal(E.throwHand(s, 1, a), false); // 한 번 내면 바꿀 수 없다
+    assert.equal(s.rps.rounds.length, 0);
+    E.throwHand(s, 0, a);
+    if (a === b) {
+      assert.equal(s.phase, 'rps');
+      assert.deepEqual(s.rps.picks, [null, null]);
+      assert.equal(E.throwHand(s, 1, b, 0), false); // 지난 판의 늦은 메시지는 무시
+    } else {
+      assert.equal(s.first, beats[a] === b ? 0 : 1);
+      assert.equal(E.actor(s), s.first);
+      assert.equal(s.draft.offer.length, 4);
+    }
+  }
+});
+
+test('가위바위보: 방장의 손은 상대에게 보이지 않는다', () => {
+  const s = E.newGame({ rps: true, rng: rngOf(1) });
+  E.throwHand(s, 0, 'rock');
+  const v = E.publicView(s);
+  assert.equal(v.rps.picks[0], 'hidden');
+  assert.ok(!JSON.stringify(v).includes('rock'));
+  assert.deepEqual(v.wonderPool, []);
+});

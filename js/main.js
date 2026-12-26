@@ -1,4 +1,4 @@
-import { newGame, apply, isLegal, actor, publicView, resign, other, isOpen } from './engine.js';
+import { newGame, apply, isLegal, actor, publicView, resign, other, isOpen, throwHand, HANDS } from './engine.js';
 import { CARDS, WONDERS } from './data.js';
 import { pickAction } from './ai.js';
 import { openRoom, makeCode, cleanCode } from './net.js';
@@ -59,6 +59,39 @@ function act(a) {
   changed();
 }
 
+/** 가위바위보에서 이 화면이 지금 낼 수 있는 자리 */
+const handSeat = () => (S.mode === 'local' ? (S.g.rps.picks[0] ? 1 : 0) : seat());
+
+function playHand(hand) {
+  if (S?.g?.phase !== 'rps' || S.inflight || S.reveal) return;
+  if (S.role === 'guest') {
+    if (S.g.rps.picks[1]) return;
+    S.inflight = { seq: S.g.seq, gid: S.gid, a: { type: 'rps', hand, round: S.g.rps.rounds.length } };
+    S.room?.send(beat());
+    return render();
+  }
+  if (!throwHand(S.g, handSeat(), hand)) return;
+  if (S.mode === 'ai') throwHand(S.g, 1, HANDS[Math.floor(Math.random() * 3)]);
+  changed();
+}
+
+/** 새로 공개된 가위바위보 결과를 잠깐 보여 준다. */
+function checkReveal() {
+  const n = S.g.rps?.rounds.length || 0;
+  S.seen ??= n; // 새로고침으로 돌아온 판은 지난 결과를 다시 보여 주지 않는다
+  if (S.g.phase === 'over') { S.reveal = null; return; }
+  if (n <= S.seen) return;
+  S.seen = n;
+  const at = S;
+  const mark = (S.reveal = { round: n - 1 });
+  setTimeout(() => {
+    if (S !== at || S.reveal !== mark) return;
+    S.reveal = null;
+    render();
+    botTurn();
+  }, 2400);
+}
+
 function changed() {
   persist();
   if (S.role === 'host') pushState();
@@ -67,7 +100,7 @@ function changed() {
 }
 
 function botTurn() {
-  if (S?.mode !== 'ai' || S.g.phase === 'over' || actor(S.g) !== 1) return;
+  if (S?.mode !== 'ai' || S.reveal || S.g.phase === 'over' || actor(S.g) !== 1) return;
   const at = S;
   clearTimeout(botTurn.t);
   botTurn.t = setTimeout(() => {
@@ -78,7 +111,7 @@ function botTurn() {
 }
 
 function startOffline(mode, name) {
-  S = { mode, name, gid: 1, g: newGame({ names: mode === 'ai' ? [name || '플레이어', '컴퓨터'] : ['플레이어 1', '플레이어 2'] }) };
+  S = { mode, name, gid: 1, seen: 0, g: newGame({ rps: true, names: mode === 'ai' ? [name || '플레이어', '컴퓨터'] : ['플레이어 1', '플레이어 2'] }) };
   tab.set('1');
   changed();
 }
@@ -126,10 +159,13 @@ function hostGets(m, from) {
     deal();
     return true;
   }
-  if (m.act && m.act.gid === S.gid && m.act.seq === S.g.seq) {
+  if (m.act && m.act.gid === S.gid && S.g.phase !== 'over') {
     const { a } = m.act;
     if (a.type === 'resign') { resign(S.g, 1); changed(); return true; }
-    if (actor(S.g) === 1 && isLegal(S.g, a)) { apply(S.g, a); changed(); return true; }
+    // 동시에 내는 것이라 seq 대신 몇 번째 판인지로 확인한다
+    if (a.type === 'rps') {
+      if (throwHand(S.g, 1, a.hand, a.round)) { changed(); return true; }
+    } else if (m.act.seq === S.g.seq && actor(S.g) === 1 && isLegal(S.g, a)) { apply(S.g, a); changed(); return true; }
   }
   if (m.gid === S.gid && m.again !== S.peerAgain) {
     S.peerAgain = m.again;
@@ -151,8 +187,10 @@ function guestGets(m) {
   if (m.t === 'state') {
     const fresh = m.gid !== S.gid;
     if (!fresh && S.g && m.s.seq < S.g.seq) return true; // 늦게 도착한 옛 상태
-    if (fresh) { S.again = 0; closeModal(); }
-    if (fresh || !S.g || m.s.seq > S.g.seq) S.inflight = null;
+    if (fresh) { S.again = 0; S.seen = 0; S.reveal = null; closeModal(); }
+    const hand = S.inflight?.a.type === 'rps' ? S.inflight.a : null;
+    const unheard = hand && m.s.phase === 'rps' && m.s.rps.rounds.length === hand.round && !m.s.rps.picks[1]; // 내 손이 아직 도착하지 않음
+    if (fresh || !S.g || (m.s.seq > S.g.seq && !unheard)) S.inflight = null;
     S.gid = m.gid;
     S.g = m.s;
     S.peerAgain = m.again;
@@ -167,8 +205,9 @@ function guestGets(m) {
 
 function deal() {
   S.gid++;
-  S.again = S.peerAgain = 0;
-  S.g = newGame({ names: [S.name, S.guest.name] });
+  S.again = S.peerAgain = S.seen = 0;
+  S.reveal = null;
+  S.g = newGame({ rps: true, names: [S.name, S.guest.name] });
   closeModal();
   changed();
 }
@@ -268,6 +307,7 @@ function buildGame() {
 function status() {
   const g = S.g;
   if (g.phase === 'over') return g.winner === 'draw' ? '무승부로 끝났습니다' : `${g.players[g.winner].name} 승리`;
+  if (g.phase === 'rps' || S.reveal) return '선 정하기';
   if (S.inflight) return '전송 중…';
   const p = actor(g);
   const who = S.mode === 'local' ? `${g.players[p].name} 차례` : p === seat() ? '내 차례' : `${g.players[p].name} 차례`;
@@ -278,10 +318,11 @@ function status() {
 
 function renderGame() {
   if (!app._game) buildGame();
+  checkReveal();
   const g = S.g;
   const me = seat();
   const foe = other(me);
-  const act_ = canAct();
+  const act_ = canAct() && !S.reveal && g.phase !== 'rps';
   $('#turn').textContent = status();
   $('#turn').classList.toggle('me', act_);
   document.title = act_ && S.mode === 'online' ? '● 내 차례 — 7대 불가사의 : 대결' : '7대 불가사의 : 대결';
@@ -299,6 +340,14 @@ function renderGame() {
 
 function renderStage(g, act_) {
   const el = $('#stage');
+  if (g.phase === 'rps' || S.reveal) {
+    app._age = null;
+    el.className = '';
+    const me = handSeat();
+    const sent = S.mode === 'local' ? null : S.inflight?.a.hand || g.rps.picks[me];
+    return setHTML(el, S.reveal ? V.rpsResult(g, S.reveal.round, seat())
+      : V.rpsView(g, { p: me, sent, foeReady: S.mode !== 'local' && !!g.rps.picks[other(me)], secret: S.mode === 'local' }));
+  }
   if (g.phase === 'draft') {
     app._age = null;
     el.className = '';
@@ -449,6 +498,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || b.disabled) return;
   if (b.dataset.ui) return UI[b.dataset.ui](b);
+  if (b.dataset.hand) return playHand(b.dataset.hand);
   if (b.dataset.do) return act(JSON.parse(b.dataset.do));
   if (b.dataset.slot) {
     const i = +b.dataset.slot;
